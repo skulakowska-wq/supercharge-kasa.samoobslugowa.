@@ -1725,6 +1725,21 @@ body.cs-on .fab{display:inline-flex}
 
 /* kafelek „Menu” wygląda na nieaktywny (poza prototypem) (30.11) */
 .nocode[data-entry="menu"]{opacity:.5;filter:grayscale(1)}
+
+/* wnioski: tytuł działu jak w innych działach, gradient tylko pod kartami (30.11) */
+.cs .darkband{background:linear-gradient(240deg,#3a7ae0 0%,#262b78 60%);border-radius:24px;padding:32px}
+.cs .darkband .src{color:#dfe3ff}.cs .darkband .src b{color:#fff}
+
+/* BLIK w karcie płatności (30.11) */
+.v-pay .pay-or{display:flex;align-items:center;gap:16px;width:80%;margin:8px 0 0;color:var(--ink-muted);font:500 22px/1 var(--font-sans)}
+.v-pay .pay-or::before,.v-pay .pay-or::after{content:"";flex:1;height:2px;background:var(--line)}
+.v-pay .blik-btn{min-width:360px}
+.v-pay .blikbox{align-self:stretch;min-height:700px;box-sizing:border-box;margin:0;padding:28px 40px;background:var(--raised);border:2px solid var(--line);border-radius:var(--radius-lg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}
+.v-pay .blikbox[hidden]{display:none}
+.v-pay .blikbox .keypad{gap:10px}
+.v-pay .blikbox .keypad button{min-height:80px;height:80px}
+.v-pay .blik__dots{color:var(--brand);width:28px;height:28px;margin-bottom:24px}
+.v-pay .blik__code{margin:0;font:600 26px/1.3 var(--font-sans);color:var(--ink-muted)}
 </style>
 
 <header class="top">
@@ -1834,6 +1849,8 @@ body.cs-on .fab{display:inline-flex}
           <div class="vatdone" id="vatDone" hidden><span class="k-status k-status--ok"><span class="k-status__dot"><svg class="k-ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="vatDoneText"></span></span><button class="k-btn k-btn--quiet" type="button" id="vatChange"><span data-t="change">Zmień</span></button></div>
         </div>
         <div class="mini-wrap" data-mode="pay"></div>
+        <div class="blikbox" id="blikbox" hidden><p class="nipbox__t">Wpisz kod BLIK</p><p class="nipbox__v" id="blikVal">___ ___</p><div class="keypad" id="blikKeys"><button class="k-btn k-btn--secondary" type="button" data-b="1">1</button><button class="k-btn k-btn--secondary" type="button" data-b="2">2</button><button class="k-btn k-btn--secondary" type="button" data-b="3">3</button><button class="k-btn k-btn--secondary" type="button" data-b="4">4</button><button class="k-btn k-btn--secondary" type="button" data-b="5">5</button><button class="k-btn k-btn--secondary" type="button" data-b="6">6</button><button class="k-btn k-btn--secondary" type="button" data-b="7">7</button><button class="k-btn k-btn--secondary" type="button" data-b="8">8</button><button class="k-btn k-btn--secondary" type="button" data-b="9">9</button><button class="k-btn k-btn--secondary" type="button" data-b="del" aria-label="Usuń cyfrę"><svg class="k-ico" viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg></button><button class="k-btn k-btn--secondary" type="button" data-b="0">0</button><button class="k-btn k-btn--primary nipok" type="button" data-b="ok" id="blikOk" disabled>Zapłać</button></div><button class="k-btn k-btn--secondary" type="button" id="blikCancel">Anuluj</button></div>
+        <div class="blikbox" id="blikWait" hidden aria-live="polite"><span class="busy__dots paystaff__dots blik__dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="paymsg2">Potwierdź płatność w aplikacji banku</p><p class="blik__code" id="blikCode"></p></div>
         <div class="paystaff" id="payStaff" hidden aria-live="polite">
           <svg class="paystaff__pic" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104" fill="#d6f3fa"/><circle cx="110" cy="84" r="32" fill="#06333d"/><path d="M50 196c8-42 32-62 60-62s52 20 60 62" fill="#06333d"/><path d="M96 134l14 30 14-30" fill="none" stroke="#5ccfe6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="150" width="36" height="46" rx="6" fill="#fff" stroke="#06333d" stroke-width="3"/><rect x="122" y="150" width="36" height="11" rx="5" fill="#262b78"/><circle cx="140" cy="174" r="6" fill="#d6f3fa" stroke="#06333d" stroke-width="2"/><rect x="146" y="20" width="70" height="38" rx="19" fill="#06333d" stroke="#fff" stroke-width="4"/><text x="181" y="47" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="22" fill="#fff">18+</text></svg>
           <p class="paystaff__t" data-t="psT">Pracownik idzie</p>
@@ -2092,10 +2109,12 @@ body.cs-on .fab{display:inline-flex}
       </aside>
     </section>
 
-    <section class="cs-sec sec-dark" id="csS3">
+    <section class="cs-sec" id="csS3">
       <p class="n">03</p><h3>Czego się dowiedziałam</h3>
+      <div class="darkband">
       <div class="fcards"><div class="fcard c1"><p class="fcard__fig">5 z 6</p><p class="fcard__t">Wniosek 1. Kasa nie zastąpi czynnika ludzkiego. Musi być szybka, sprawna, niezawodna i intuicyjna.</p><p class="fcard__q">Na start klienci chcą przede wszystkim wiedzieć, że kasa jest gotowa. Powitanie nie jest dla nich istotne.</p></div><div class="fcard c2"><p class="fcard__fig">3 z 3</p><p class="fcard__t">Wniosek 2. Klienci chcą sami poprawić pomyłkę, bez wzywania pracownika.</p><p class="fcard__q">Wszystkie 6 osób opowiadało o blokadach kasy i czekaniu na pracownika.</p></div><div class="fcard c3"><p class="fcard__fig">2 z 3</p><p class="fcard__t">Wniosek 3. Klienci nie chcą swojego imienia na ekranie.</p><p class="fcard__q">„Nie chciałabym być przywitana po imieniu, bo moje zakupy to moja sprawa.”</p></div></div>
       <p class="src"><b>Źródło:</b> wywiady, 11.11 · 6 osób to mała grupa: wyniki pokazują kierunek, a nie statystykę</p>
+    </div>
     </section>
 
     <section class="cs-sec" id="csS4">
@@ -2492,7 +2511,7 @@ body.cs-on .fab{display:inline-flex}
   function nipFmt(n){var p=(n+'__________').slice(0,10);return p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6,8)+'-'+p.slice(8,10)}
   function nipShow(){$('nipVal').textContent=nipFmt(state.nipDraft);$('nipOk').disabled=state.nipDraft.length!==10;$('nipErr').hidden=true}
   function nipOpen(on){
-    state.nipOpen=on;$('nipbox').hidden=!on;$('v-pay').querySelector('.mini-wrap').hidden=on||ageWaiting();$('payStaff').hidden=on||!ageWaiting();
+    if(on&&state.blikOpen)blikOpen(false);state.nipOpen=on;$('nipbox').hidden=!on;$('v-pay').querySelector('.mini-wrap').hidden=on||ageWaiting();$('payStaff').hidden=on||!ageWaiting();
     if(on){state.nipDraft=state.nip;nipShow()}
   }
   function nipKey(k){
@@ -2510,6 +2529,7 @@ body.cs-on .fab{display:inline-flex}
     t.net=Math.max(0,t.products-t.coupon-t.refund);return t}
 
   function show(v){
+    if(v!=='pay'&&state.blikOpen)blikOpen(false);
     state.view=v;$('screen').dataset.view=v;
     ['start','list','pay','proc','done'].forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});
     var hints={start:['hwWindow','hwHand'],list:['hwWindow','hwHand'],pay:['hwTerminal'],proc:[],done:['hwPrinter']}[v];
@@ -3043,6 +3063,19 @@ body.cs-on .fab{display:inline-flex}
     reset();show('start');hideToast();shotFit()}
   window.addEventListener('resize',shotFit);
   document.documentElement.lang='pl';
+  state.blik='';state.blikOpen=false;
+  /* płatność kodem BLIK (30.11) */
+  var _mini=mini;mini=function(m){var s=_mini(m);if(m==='pay')s+='<div class="pay-or"><span>albo</span></div><button class="k-btn k-btn--secondary blik-btn" type="button" id="blikBtn">Zapłać kodem BLIK</button>';return s};
+  function blikShow(){var d=(state.blik+'______').slice(0,6);$('blikVal').textContent=d.slice(0,3)+' '+d.slice(3);$('blikOk').disabled=state.blik.length!==6}
+  function blikOpen(on){state.blikOpen=on;if(on&&state.nipOpen)nipOpen(false);$('blikbox').hidden=!on;$('blikWait').hidden=true;$('v-pay').querySelector('.mini-wrap').hidden=on||ageWaiting();if(on){state.blik='';blikShow()}}
+  document.addEventListener('click',function(e){if(e.target.closest('#blikBtn'))blikOpen(true)});
+  $('blikCancel').addEventListener('click',function(){blikOpen(false)});
+  $('blikKeys').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;var k=b.dataset.b;
+    if(k==='del')state.blik=state.blik.slice(0,-1);
+    else if(k==='ok'){if(state.blik.length!==6)return;$('blikbox').hidden=true;$('blikCode').textContent='Kod: '+state.blik.slice(0,3)+' '+state.blik.slice(3);$('blikWait').hidden=false;
+      setTimeout(function(){if(!state.blikOpen)return;state.blikOpen=false;$('blikWait').hidden=true;$('v-pay').querySelector('.mini-wrap').hidden=false;pay()},2600);return}
+    else if(state.blik.length<6)state.blik+=k;
+    blikShow()});
   render();show('start');
   setMode(true);
 })();
